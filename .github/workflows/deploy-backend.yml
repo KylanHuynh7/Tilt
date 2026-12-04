@@ -30,17 +30,17 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
 
       - name: Refresh current-season data (all sports)
         working-directory: backend
-        run: uv run python -m scripts.refresh_current
+        run: uv run --locked python -m scripts.refresh_current
 
       - name: Tests
         working-directory: backend
-        run: uv run pytest -q
+        run: uv run --locked pytest -q
 
       - uses: google-github-actions/auth@v2
         with:

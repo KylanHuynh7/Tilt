@@ -13,8 +13,7 @@ env/
 dist/
 build/
 
-# uv
-uv.lock
+# uv (uv.lock is committed: it pins exact package versions for CI and the image)
 
 # Node
 node_modules/
